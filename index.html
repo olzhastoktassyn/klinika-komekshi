@@ -7,147 +7,119 @@
 <meta name="theme-color" content="#0f5a63">
 <title>Vestri medicus: дәрігерге жазылу (демо)</title>
 <style>
-:root{--deep:#0f5a63;--deep2:#0a434a;--soft:#e3f1f1;--bg:#f4f9f9;--line:#b9d3d5;--ink:#12292d;--mute:#4b6468;--wa:#0b7a43;--err:#b3261e}
+:root{--deep:#0f5a63;--soft:#e3f1f1;--bg:#f4f9f9;--line:#a9c8cb;--ink:#12292d;--mute:#456064;--wa:#0b7a43;--err:#b3261e}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.45 "Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
-.demo{background:#fff3cd;color:#4d3b00;font-size:14px;text-align:center;padding:7px 16px}
-header{background:var(--deep);color:#fff;padding:22px 16px 26px}
-.in{max-width:1008px;margin:0 auto}
-.name{font-size:20px;font-weight:700}
-.sub{font-size:15px;color:#d3e8ea}
-h1{font-size:clamp(27px,5vw,38px);line-height:1.15;margin:18px 0 8px;text-wrap:balance}
-header p{margin:0;max-width:44ch}
-main{max-width:1040px;margin:0 auto;padding:22px 16px 40px;display:grid;gap:28px}
-@media(min-width:900px){main{grid-template-columns:minmax(0,1fr) 370px;align-items:start}.out{position:sticky;top:20px}}
-fieldset{border:0;margin:0 0 34px;padding:0;min-width:0;scroll-margin-top:14px}
-legend{padding:0;margin-bottom:12px;font-size:22px;font-weight:700;display:flex;gap:11px;align-items:center;line-height:1.25}
-.num{flex:none;width:34px;height:34px;border-radius:50%;background:var(--soft);color:var(--deep);display:grid;place-items:center;font-size:18px}
-.ok .num{background:var(--deep);color:#fff}
-.opts{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
-.opts.three{grid-template-columns:repeat(3,minmax(0,1fr))}
-.opts label{position:relative;display:block;cursor:pointer}
-.opts input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
-.opts span{display:flex;flex-direction:column;justify-content:center;min-height:66px;height:100%;padding:10px 13px;background:#fff;border:2px solid var(--line);border-radius:12px;font-weight:600;line-height:1.25;overflow-wrap:anywhere}
-.opts small{font-weight:400;font-size:15px;color:var(--mute);margin-top:2px}
-.opts input:checked+span{background:var(--deep);border-color:var(--deep);color:#fff}
-.opts input:checked+span small{color:#d9ecee}
-.opts input:focus-visible+span,a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #f0a500;outline-offset:2px}
-.opts input:disabled+span{background:#edf1f1;color:#6d7f82;border-color:#dbe4e4}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:20px/1.4 "Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+.demo{background:#fff3cd;color:#4d3b00;font-size:14px;text-align:center;padding:6px 14px}
+.in{width:100%;max-width:620px;margin:0 auto;padding-left:16px;padding-right:16px}
+header{background:var(--deep);color:#fff;padding:14px 0}
+header b{font-size:22px}header span{display:block;font-size:16px;color:#d3e8ea}
+main{flex:1;padding-top:16px;padding-bottom:28px}
+.bar{height:10px;border-radius:5px;background:#d3e4e5;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--deep);border-radius:5px;transition:width .25s}
+.nav{display:flex;justify-content:space-between;align-items:center;min-height:52px;color:var(--mute);font-size:18px}
+button{font:inherit;color:inherit;cursor:pointer}
+.back{min-height:48px;padding:0 16px 0 0;background:none;border:0;color:var(--deep);font-weight:700}
+h1{font-size:28px;line-height:1.2;margin:4px 0 16px;outline:0;text-wrap:balance}
+.opts{display:grid;gap:12px}
+.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.o{min-height:74px;padding:12px 14px;text-align:left;background:#fff;border:2px solid var(--line);border-radius:14px;font-weight:700;line-height:1.2;touch-action:manipulation}
+.o small{display:block;margin-top:3px;font-size:17px;font-weight:400;color:var(--mute)}
+.o:active,.o.on{background:var(--deep);border-color:var(--deep);color:#fff}
+.o:active small,.o.on small{color:#d9ecee}
 .wide{grid-column:1/-1}
-.more{margin-top:10px;width:100%;min-height:50px;background:none;border:0;color:var(--deep);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer}
-.txt{display:block;margin-top:14px;font-weight:600}
-.txt input,.txt textarea{display:block;width:100%;margin-top:6px;padding:13px;font:inherit;color:inherit;background:#fff;border:2px solid var(--line);border-radius:12px}
-.txt em{font-style:normal;font-weight:400;color:var(--mute);font-size:16px}
+:focus-visible{outline:4px solid #f0a500;outline-offset:2px}
+label{display:block;font-weight:700;margin-bottom:18px}
+label em{font-style:normal;font-weight:400;color:var(--mute)}
+input,textarea{display:block;width:100%;margin-top:6px;padding:15px;font:inherit;color:inherit;background:#fff;border:2px solid var(--line);border-radius:14px}
+.saved{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;margin:-8px 0 16px;font-size:17px;color:var(--mute)}
+.link{min-height:44px;padding:0;background:none;border:0;color:var(--deep);font-weight:700;text-decoration:underline}
+.err{margin:-8px 0 16px;color:var(--err);font-weight:700}
+.sum{margin:0 0 18px;padding:14px 16px;background:#dcf3e2;border-radius:14px;white-space:pre-line;font-size:18px;overflow-wrap:anywhere}
+.go{display:flex;align-items:center;justify-content:center;min-height:76px;padding:10px 16px;border-radius:16px;background:var(--wa);color:#fff;font-size:23px;font-weight:700;text-align:center;text-decoration:none}
+.after{margin:12px 0 0;font-size:18px}
 [hidden]{display:none!important}
-.err{color:var(--err);font-weight:600;margin:10px 0 0}
-.out h2{font-size:22px;margin:0 0 10px}
-.paper{background:#dcf3e2;border-radius:14px 14px 4px 14px;padding:14px 16px;white-space:pre-line;font-size:17px;overflow-wrap:anywhere}
-.go{display:flex;align-items:center;justify-content:center;min-height:66px;margin-top:16px;padding:10px 16px;border-radius:14px;background:var(--wa);color:#fff;font-size:20px;font-weight:700;text-align:center;text-decoration:none}
-.go:hover{background:#096237}
-.after{margin:12px 0 0;font-size:16px}
-.tel{margin:14px 0 0;font-size:16px;color:var(--mute)}
-.tel a{color:var(--deep);font-weight:700;white-space:nowrap}
-.sos{margin:18px 0 0;padding:12px 14px;border:2px solid var(--err);border-radius:12px;font-size:16px;background:#fff}
-.sos a{color:var(--err);font-weight:700}
-footer{background:var(--deep2);color:#e4f0f1;padding:22px 16px;font-size:16px}
-footer p{margin:0 0 6px}
-@media(max-width:480px){.opts span{font-size:16px;padding:10px}.opts small{font-size:14px}}
-@media(max-width:345px){.opts span{font-size:15px;padding:8px}}
-@media(max-width:380px){.opts.three{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+footer{background:var(--soft);font-size:17px;padding:16px 0}
+footer p{margin:0 0 6px}footer a{color:var(--deep);font-weight:700;white-space:nowrap}
+footer .sos a{color:var(--err)}
+@media(max-width:400px){.two .o{font-size:18px;padding:10px}.two .o small{font-size:16px}h1{font-size:26px}}
+@media(max-width:350px){.two{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
 </style>
 </head>
 <body>
 <div class="demo">Демо нұсқа. Клиниканың ресми парақшасы емес. Дайындаған: Олжас Тоқтасын</div>
-<header><div class="in">
-  <div class="name">Vestri medicus</div><div class="sub">Медициналық орталық, Тараз</div>
-  <h1>Дәрігерге жазылу үшін 4 сұраққа жауап беріңіз</h1>
-  <p>Хабарламаны біз дайындаймыз. Сізге оны WhatsApp-та жіберу ғана қалады.</p>
-</div></header>
-<main>
-<form id="f" autocomplete="off" novalidate>
-  <fieldset id="q1"><legend><span class="num">1</span>Қай дәрігер керек?</legend>
-    <div class="opts" id="specs"></div>
-    <button type="button" class="more" id="more">Басқа дәрігерлерді көрсету</button>
-    <p class="err" hidden>Дәрігерді таңдаңыз. Білмесеңіз, «Білмеймін» дегенді басыңыз.</p></fieldset>
-  <fieldset id="q2"><legend><span class="num">2</span>Кімге қаралғыңыз келеді?</legend>
-    <div class="opts">
-      <label><input type="radio" name="who" value="any"><span>Бәрібір<small>Кез келген бос дәрігер</small></span></label>
-      <label><input type="radio" name="who" value="one"><span>Нақты дәрігерге<small>Атын білемін</small></span></label>
-    </div>
-    <label class="txt" id="docBox" hidden>Дәрігердің аты<input id="doc" maxlength="60"></label>
-    <p class="err" hidden>Біреуін таңдаңыз. Нақты дәрігер болса, атын жазыңыз.</p></fieldset>
-  <fieldset id="q3"><legend><span class="num">3</span>Қашан келе аласыз?</legend>
-    <div class="opts" id="days"></div>
-    <div class="opts three" style="margin-top:18px">
-      <label><input type="radio" name="part" value="түске дейін"><span>Түске дейін</span></label>
-      <label><input type="radio" name="part" value="түстен кейін"><span>Түстен кейін</span></label>
-      <label><input type="radio" name="part" value="кез келген уақыт"><span>Бәрібір</span></label>
-    </div>
-    <p class="err" hidden>Күнді де, уақытты да таңдаңыз.</p></fieldset>
-  <fieldset id="q4"><legend><span class="num">4</span>Кім қаралады?</legend>
-    <div class="opts">
-      <label><input type="radio" name="age" value="ересек адам"><span>Ересек адам</span></label>
-      <label><input type="radio" name="age" value="бала"><span>Бала</span></label>
-    </div>
-    <label class="txt" id="kidBox" hidden>Бала неше жаста? <input id="kid" maxlength="20"></label>
-    <label class="txt">Қаралатын адамның аты-жөні<input id="name" maxlength="70"></label>
-    <label class="txt">Сұрағыңыз <em>(міндетті емес)</em><textarea id="ask" rows="2" maxlength="300" placeholder="Мысалы: қабылдау қанша тұрады?"></textarea></label>
-    <p class="err" hidden>Кім қаралатынын таңдап, аты-жөнін жазыңыз.</p></fieldset>
-</form>
-<section class="out" aria-labelledby="oh">
-  <h2 id="oh">Хабарламаңыз дайын болады</h2>
-  <div class="paper" id="paper"></div>
-  <a class="go" id="go" href="#q1">WhatsApp-та ашу</a>
-  <p class="after">WhatsApp ашылғанда мәтін дайын тұрады. <b>Жіберу</b> батырмасын басыңыз. Бос уақытты клиника жауап хатында растайды.</p>
-  <p class="tel">Клиниканың WhatsApp нөмірі: <a href="https://wa.me/77760221664" target="_blank" rel="noopener">+7 776 022 16 64</a></p>
-  <p class="sos">Жағдай шұғыл болса, хабарлама жазбаңыз. Бірден <a href="tel:103">103</a> нөміріне қоңырау шалыңыз.</p>
-</section>
+<header><div class="in"><b>Vestri medicus</b><span>Дәрігерге WhatsApp арқылы жазылу</span></div></header>
+<main class="in">
+  <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+  <div class="nav"><button type="button" class="back" id="back">‹ Артқа</button><span id="count"></span></div>
+  <h1 id="h" tabindex="-1"></h1>
+  <div class="opts" id="opts"></div>
+  <form id="last" hidden>
+    <label>Аты-жөніңіз<input id="name" name="name" autocomplete="name" maxlength="70"></label>
+    <div class="saved" id="saved" hidden><span>Атыңыз осы телефонда сақталған.</span><button type="button" class="link" id="forget">Өшіру</button></div>
+    <p class="err" id="err" role="alert" hidden>Аты-жөніңізді жазыңыз.</p>
+    <label>Сұрағыңыз <em>(болмаса, бос қалдырыңыз)</em><textarea id="ask" rows="2" maxlength="300"></textarea></label>
+    <div class="sum" id="sum" aria-label="Дайын хабарлама"></div>
+    <a class="go" id="go" href="#">WhatsApp-та ашу</a>
+    <p class="after">WhatsApp ашылады, мәтін дайын тұрады. Сол жерде <b>жіберу</b> белгісін басыңыз. Бос уақытты клиника жазып растайды.</p>
+  </form>
 </main>
 <footer><div class="in">
-  <p><b>Мекенжай:</b> Тараз қаласы, Ықылас Дүкенұлы көшесі, 46</p>
-  <p><b>Жұмыс уақыты:</b> дүйсенбі–жұма 08:30–17:30, сенбі 09:00–13:00, жексенбі демалыс</p>
-  <p>Бұл парақша жазғаныңызды сақтамайды.</p>
+  <p class="sos"><b>Жағдай шұғыл болса:</b> <a href="tel:103">103 нөміріне қоңырау шалу</a></p>
+  <p>Тараз қаласы, Ықылас Дүкенұлы көшесі, 46</p>
+  <p>Дс–Жм 08:30–17:30, Сн 09:00–13:00. WhatsApp: <a href="https://wa.me/77760221664" target="_blank" rel="noopener">+7 776 022 16 64</a></p>
 </div></footer>
 <script>
 (function(){
 var PHONE="77760221664";
-var S=[["Терапевт","Жалпы дәрігер"],["Педиатр","Балалар дәрігері"],["Невролог","Жүйке жүйесі"],["ЛОР","Құлақ, тамақ, мұрын"],["Гинеколог","Әйелдер дәрігері"],["Кардиолог","Жүрек"],["УДЗ (УЗИ)","Ультрадыбыспен тексеру"],["Уролог","Бүйрек, зәр жолдары"],
-["Эндокринолог","Қалқанша без, гормондар"],["Гастроэнтеролог","Асқазан, ішек"],["Травматолог-ортопед","Сүйек, буын"],["Хирург","Операция, жарақат"],["Аллерголог-иммунолог","Аллергия"],["Маммолог","Сүт безі"],["Проктолог","Тік ішек"],["Флеболог","Көктамыр"],["Гепатолог","Бауыр"],["Онколог","Ісік аурулары"],["Рентген","Түсірілім"],["ЭКГ","Жүректі тексеру"],["ФГДС","Асқазанды тексеру"],["Талдау тапсыру","Қан және басқа талдаулар"]];
-var D=["жексенбі","дүйсенбі","сейсенбі","сәрсенбі","бейсенбі","жұма","сенбі"],M=["қаңтар","ақпан","наурыз","сәуір","мамыр","маусым","шілде","тамыз","қыркүйек","қазан","қараша","желтоқсан"];
-var UNSURE="Білмеймін";
+// Дәрігерлер тізімі. Мысалы: "Невролог":["Аты-жөні","Аты-жөні"]. Тізім болса, аттары батырма болып шығады.
+var DOCTORS={};
+var S=[["Терапевт","Жалпы дәрігер"],["Педиатр","Балалар дәрігері"],["Невролог","Жүйке жүйесі"],["ЛОР","Құлақ, тамақ, мұрын"],["Гинеколог","Әйелдер дәрігері"],["Кардиолог","Жүрек"],["УДЗ (УЗИ)","Аппаратпен тексеру"],["Уролог","Бүйрек, зәр жолы"]];
+var X=[["Эндокринолог","Қалқанша без"],["Гастроэнтеролог","Асқазан, ішек"],["Травматолог-ортопед","Сүйек, буын"],["Хирург","Операция"],["Аллерголог-иммунолог","Аллергия"],["Маммолог","Сүт безі"],["Проктолог","Тік ішек"],["Флеболог","Көктамыр"],["Гепатолог","Бауыр"],["Онколог","Ісік аурулары"],["Рентген","Түсірілім"],["ЭКГ","Жүрек тексеру"],["ФГДС","Асқазан тексеру"],["Талдау тапсыру","Қан және басқа"]];
+var TESTS=/^(УДЗ|Рентген|ЭКГ|ФГДС|Талдау)/;
+var W=["жексенбі","дүйсенбі","сейсенбі","сәрсенбі","бейсенбі","жұма","сенбі"],M=["қаңтар","ақпан","наурыз","сәуір","мамыр","маусым","шілде","тамыз","қыркүйек","қазан","қараша","желтоқсан"];
+var KEY="vm-name",a={},step=0,more=false;
 function $(i){return document.getElementById(i)}
-function val(n){var e=document.querySelector('input[name="'+n+'"]:checked');return e?e.value:""}
-function opt(box,name,value,title,small,cls){var l=document.createElement("label"),i=document.createElement("input"),s=document.createElement("span");i.type="radio";i.name=name;i.value=value;s.textContent=title;if(small){var m=document.createElement("small");m.textContent=small;s.appendChild(m)}l.className=cls||"";l.appendChild(i);l.appendChild(s);box.appendChild(l);return l}
-var extra=[];
-S.forEach(function(x,k){var l=opt($("specs"),"spec",x[0],x[0],x[1]);if(k>7){l.hidden=true;extra.push(l)}});
-opt($("specs"),"spec",UNSURE,UNSURE,"Клиника көмектеседі","wide");
-$("more").onclick=function(){extra.forEach(function(l){l.hidden=false});this.hidden=true;extra[0].firstChild.focus()};
-// Taraz time, whatever the phone is set to
-var now=new Date(Date.now()+5*3600e3),h=now.getUTCHours();
-opt($("days"),"day","мүмкіндігінше тезірек","Мүмкіндігінше тезірек","Ең жақын бос күн","wide");
-for(var k=0,n=0;n<6&&k<20;k++){var d=new Date(now.getTime()+k*864e5),w=d.getUTCDay();if(w===0||(d.getUTCMonth()===0&&[1,2,7].indexOf(d.getUTCDate())>=0)||(k===0&&h>=(w===6?11:16)))continue;
-  var t=d.getUTCDate()+" "+M[d.getUTCMonth()],l=opt($("days"),"day",t+", "+D[w],k===0?"Бүгін":k===1?"Ертең":D[w].charAt(0).toUpperCase()+D[w].slice(1),t);
-  if(w===6)l.firstChild.dataset.sat="1";if(k===0&&h>=12)l.firstChild.dataset.late="1";n++}
-function parts(){var e=document.querySelector('input[name="day"]:checked'),p=document.querySelectorAll('input[name="part"]');
-  p[1].disabled=!!(e&&e.dataset.sat);p[0].disabled=!!(e&&e.dataset.late);p.forEach(function(x){if(x.disabled)x.checked=false})}
-function done(){return{q1:!!val("spec"),q2:val("who")==="any"||(val("who")==="one"&&!!$("doc").value.trim()),q3:!!val("day")&&!!val("part"),q4:!!val("age")&&!!$("name").value.trim()}}
-function text(){var s=val("spec"),g="…",doc=$("doc").value.trim(),kid=$("kid").value.trim(),q=$("ask").value.trim();
-  var o=["Сәлеметсіз бе! Дәрігерге жазылғым келеді.","","Қай дәрігер: "+(s===UNSURE?"білмеймін, көмектесіңізші":s||g),
-  "Кімге: "+(val("who")==="any"?"кез келген бос дәрігер":val("who")==="one"?(doc||g):g),"Күні: "+(val("day")||g),"Уақыты: "+(val("part")||g),
-  "Кім қаралады: "+(val("age")||g)+(val("age")==="бала"&&kid?" ("+kid+(/^\d+$/.test(kid)?" жас":"")+")":""),"Аты-жөні: "+($("name").value.trim()||g)];
-  if(q)o.push("Сұрағым: "+q);o.push("","Бос уақыт бар ма?");return o.join("\n")}
-function draw(){parts();$("docBox").hidden=val("who")!=="one";$("kidBox").hidden=val("age")!=="бала";
-  var c=done(),all=true;for(var q in c){$(q).classList.toggle("ok",c[q]);if(c[q])$(q).querySelector(".err").hidden=true;else all=false}
-  $("paper").textContent=text();$("oh").textContent=all?"Хабарламаңыз дайын":"Хабарламаңыз осылай болады";
-  var a=$("go");if(all){a.href="https://wa.me/"+PHONE+"?text="+encodeURIComponent(text());a.target="_blank";a.rel="noopener"}else{a.href="#q1";a.removeAttribute("target")}}
-$("f").addEventListener("input",draw);
-$("f").addEventListener("change",function(e){if(e.target.value==="one")$("doc").focus()});
-$("f").addEventListener("submit",function(e){e.preventDefault()});
-$("go").addEventListener("click",function(e){var c=done(),first=null;for(var q in c)if(!c[q]){$(q).querySelector(".err").hidden=false;first=first||q}
-  if(first){e.preventDefault();$(first).scrollIntoView();var f=$(first).querySelector("input:not(:disabled)");if(f)f.focus({preventScroll:true})}});
-draw();
+function up(s){return s.charAt(0).toUpperCase()+s.slice(1)}
+function load(){try{return localStorage.getItem(KEY)||""}catch(e){return""}}
+function save(v){try{v?localStorage.setItem(KEY,v):localStorage.removeItem(KEY)}catch(e){}}
+function days(){var now=new Date(Date.now()+5*36e5),h=now.getUTCHours(),r=[{v:"мүмкіндігінше тезірек",t:"Мүмкіндігінше тезірек",s:"Ең жақын бос күн",wide:1}];
+  for(var k=0;r.length<7&&k<20;k++){var d=new Date(+now+k*864e5),w=d.getUTCDay(),n=d.getUTCDate();
+    if(!w||(!d.getUTCMonth()&&[1,2,7].indexOf(n)>=0)||(!k&&h>=(w===6?11:16)))continue;
+    var t=n+" "+M[d.getUTCMonth()];r.push({v:t+", "+W[w],t:k===0?"Бүгін":k===1?"Ертең":up(W[w]),s:t,sat:w===6,late:!k&&h>=12})}return r}
+var Q=[
+ {k:"spec",h:"Қай дәрігер керек?",two:1,o:function(){var r=(more?S.concat(X):S).map(function(x){return{v:x[0],t:x[0],s:x[1]}});
+   if(!more)r.push({t:"Басқа дәрігер",s:"Толық тізімді көру",wide:1,more:1});r.push({v:"білмеймін, көмектесіңізші",t:"Білмеймін",s:"Клиника көмектеседі",wide:1});return r}},
+ {k:"doc",h:"Кімге қаралғыңыз келеді?",skip:function(){return TESTS.test(a.spec)||/^білмеймін/.test(a.spec)},o:function(){var n=DOCTORS[a.spec]||[];
+   return[{v:"кез келген бос дәрігер",t:"Бәрібір",s:"Кез келген бос дәрігер"}].concat(n.length?n.map(function(x){return{v:x,t:x}}):[{v:"бұрын қаралған дәрігеріме",t:"Бұрынғы дәрігеріме",s:"Осы клиникада қаралғанмын"},{v:"әйел дәрігер болса",t:"Әйел дәрігерге"},{v:"ер дәрігер болса",t:"Ер дәрігерге"}])}},
+ {k:"day",h:"Қай күні келе аласыз?",two:1,o:days},
+ {k:"part",h:"Қай уақыт ыңғайлы?",o:function(){var r=[];if(!a.late)r.push({v:"түске дейін",t:"Түске дейін",s:"Таңертең"});if(!a.sat)r.push({v:"түстен кейін",t:"Түстен кейін"});r.push({v:"кез келген уақыт",t:"Бәрібір",s:"Кез келген уақыт"});return r}},
+ {k:"who",h:"Кім қаралады?",o:function(){return[{v:"ересек адам",t:"Ересек адам"},{v:"бала, 1 жасқа дейін",t:"Бала",s:"1 жасқа дейін"},{v:"бала, 1–6 жас",t:"Бала",s:"1–6 жас"},{v:"бала, 7–13 жас",t:"Бала",s:"7–13 жас"},{v:"бала, 14–17 жас",t:"Бала",s:"14–17 жас"}]}},
+ {k:"end",h:"Соңғы қадам: атыңызды жазыңыз"}];
+function text(){var n=$("name").value.trim(),q=$("ask").value.trim(),o=["Сәлеметсіз бе! Дәрігерге жазылғым келеді.","","Қай дәрігер: "+a.spec];
+  if(!Q[1].skip())o.push("Кімге: "+a.doc);
+  o.push("Күні: "+a.day,"Уақыты: "+a.part,"Кім қаралады: "+a.who,"Аты-жөнім: "+(n||"…"));if(q)o.push("Сұрағым: "+q);o.push("","Бос уақыт бар ма?");return o.join("\n")}
+function refresh(){$("sum").textContent=text();$("go").href="https://wa.me/"+PHONE+"?text="+encodeURIComponent(text());$("go").target="_blank";$("go").rel="noopener"}
+function draw(focus){var q=Q[step],end=q.k==="end",box=$("opts");
+  $("bar").style.width=(step+1)/Q.length*100+"%";$("count").textContent=(step+1)+" / "+Q.length;$("back").style.visibility=step?"visible":"hidden";
+  $("h").textContent=q.h;box.innerHTML="";box.className="opts"+(q.two?" two":"");box.hidden=end;$("last").hidden=!end;
+  if(end){refresh()}else q.o().forEach(function(x){var b=document.createElement("button");b.type="button";b.className="o"+(x.wide?" wide":"")+(x.v&&a[q.k]===x.v?" on":"");b.textContent=x.t;
+    if(x.s){var m=document.createElement("small");m.textContent=x.s;b.appendChild(m)}
+    b.onclick=function(){if(x.more){more=true;draw(true);return}
+      a[q.k]=x.v;if(q.k==="spec")delete a.doc;if(q.k==="day"){a.sat=x.sat;a.late=x.late;delete a.part}
+      var n=step+1;if(Q[n].skip&&Q[n].skip())n++;step=n;try{history.pushState({s:n},"")}catch(e){}draw(true)};box.appendChild(b)});
+  if(focus){window.scrollTo(0,0);$("h").focus({preventScroll:true})}}
+window.addEventListener("popstate",function(e){step=(e.state&&e.state.s)||0;if(step&&!a.spec)step=0;draw(true)});
+$("back").onclick=function(){history.back()};
+$("last").addEventListener("input",function(){if($("name").value.trim())$("err").hidden=true;refresh()});
+$("last").addEventListener("submit",function(e){e.preventDefault()});
+$("go").addEventListener("click",function(e){var n=$("name").value.trim();if(!n){e.preventDefault();$("err").hidden=false;$("name").focus();return}save(n);$("saved").hidden=false});
+$("forget").onclick=function(){save("");$("name").value="";$("saved").hidden=true;refresh();$("name").focus()};
+var old=load();if(old){$("name").value=old;$("saved").hidden=false}
+try{history.replaceState({s:0},"")}catch(e){}
+draw(false);
 })();
 </script>
 </body>
