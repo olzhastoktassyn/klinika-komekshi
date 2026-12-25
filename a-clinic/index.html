@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="theme-color" content="#17427f">
+<title>A-Clinic plus: балалар неврологына өтініш (демо)</title>
+<style>
+:root{--deep:#17427f;--soft:#e4edf8;--bg:#f6f9fd;--line:#b3c6de;--ink:#14233a;--mute:#475a74;--wa:#0b7a43;--err:#b3261e}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:20px/1.4 "Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+.demo{background:#fff3cd;color:#4d3b00;font-size:14px;text-align:center;padding:6px 14px}
+.in{width:100%;max-width:620px;margin:0 auto;padding-left:16px;padding-right:16px}
+header{background:var(--deep);color:#fff;padding:14px 0}
+header b{font-size:22px}header span{display:block;font-size:16px;color:#d6e4f5}
+main{flex:1;padding-top:16px;padding-bottom:28px}
+.bar{height:10px;border-radius:5px;background:#d5e1ef;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--deep);border-radius:5px;transition:width .25s}
+.nav{display:flex;justify-content:space-between;align-items:center;min-height:52px;color:var(--mute);font-size:18px}
+button{font:inherit;color:inherit;cursor:pointer}
+.back{min-height:48px;padding:0 16px 0 0;background:none;border:0;color:var(--deep);font-weight:700}
+h1{font-size:28px;line-height:1.2;margin:4px 0 16px;outline:0;text-wrap:balance}
+.opts{display:grid;gap:12px}
+.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.o{min-height:74px;padding:12px 14px;text-align:left;background:#fff;border:2px solid var(--line);border-radius:14px;font-weight:700;line-height:1.2;touch-action:manipulation}
+.o small{display:block;margin-top:3px;font-size:17px;font-weight:400;color:var(--mute)}
+.o:active,.o.on{background:var(--deep);border-color:var(--deep);color:#fff}
+.o:active small,.o.on small{color:#dce8f7}
+.wide{grid-column:1/-1}
+:focus-visible{outline:4px solid #f0a500;outline-offset:2px}
+label{display:block;font-weight:700;margin-bottom:18px}
+label em{font-style:normal;font-weight:400;color:var(--mute)}
+input,textarea{display:block;width:100%;margin-top:6px;padding:15px;font:inherit;color:inherit;background:#fff;border:2px solid var(--line);border-radius:14px}
+.saved{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;margin:-8px 0 16px;font-size:17px;color:var(--mute)}
+.link{min-height:44px;padding:0;background:none;border:0;color:var(--deep);font-weight:700;text-decoration:underline}
+.err{margin:-8px 0 16px;color:var(--err);font-weight:700}
+.sum{margin:0 0 18px;padding:14px 16px;background:#dcf3e2;border-radius:14px;white-space:pre-line;font-size:18px;overflow-wrap:anywhere}
+.go{display:flex;align-items:center;justify-content:center;min-height:76px;padding:10px 16px;border-radius:16px;background:var(--wa);color:#fff;font-size:23px;font-weight:700;text-align:center;text-decoration:none}
+.after{margin:12px 0 0;font-size:18px}
+[hidden]{display:none!important}
+footer{background:var(--soft);font-size:17px;padding:16px 0}
+footer p{margin:0 0 6px}footer a{color:var(--deep);font-weight:700;white-space:nowrap}
+footer .sos a{color:var(--err)}
+@media(max-width:400px){.two .o{font-size:18px;padding:10px}.two .o small{font-size:16px}h1{font-size:26px}}
+@media(max-width:350px){.two{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<div class="demo">Демо нұсқа. Клиниканың ресми парақшасы емес. Дайындаған: Олжас Тоқтасын</div>
+<header><div class="in"><b>A-Clinic plus</b><span>Балалар неврологына WhatsApp арқылы өтініш</span></div></header>
+<main class="in">
+  <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+  <div class="nav"><button type="button" class="back" id="back">‹ Артқа</button><span id="count"></span></div>
+  <h1 id="h" tabindex="-1"></h1>
+  <div class="opts" id="opts"></div>
+  <form id="last" hidden>
+    <label>Баланың аты-жөні<input id="name" name="child" autocomplete="off" maxlength="70"></label>
+    <div class="saved" id="saved" hidden><span>Баланың аты осы телефонда сақталған.</span><button type="button" class="link" id="forget">Өшіру</button></div>
+    <p class="err" id="err" role="alert" hidden>Баланың аты-жөнін жазыңыз.</p>
+    <label>Сұрағыңыз <em>(болмаса, бос қалдырыңыз)</em><textarea id="ask" rows="2" maxlength="300"></textarea></label>
+    <div class="sum" id="sum" aria-label="Дайын хабарлама"></div>
+    <a class="go" id="go" href="#">WhatsApp-та ашу</a>
+    <p class="after">WhatsApp ашылады, мәтін дайын тұрады. Сол жерде <b>жіберу</b> белгісін басыңыз. Бұл әлі жазылу емес, өтініш: қабылдау күнін клиника растайды.</p>
+  </form>
+</main>
+<footer><div class="in">
+  <p class="sos"><b>Жағдай шұғыл болса:</b> <a href="tel:103">103 нөміріне қоңырау шалу</a></p>
+  <p>Тараз қаласы, Абай даңғылы, 69а</p>
+  <p>Дс–Жм 09:00–13:00, 14:00–17:00. WhatsApp: <a href="https://wa.me/77066545451" target="_blank" rel="noopener">+7 706 654 54 51</a></p>
+</div></footer>
+<script>
+(function(){
+var PHONE="77066545451";
+var KEY="ac-child",a={},step=0;
+function $(i){return document.getElementById(i)}
+function load(){try{return localStorage.getItem(KEY)||""}catch(e){return""}}
+function save(v){try{v?localStorage.setItem(KEY,v):localStorage.removeItem(KEY)}catch(e){}}
+function L(x){return function(){return x}}
+var ANY="кез келген күн";
+var Q=[
+ {k:"what",h:"Сізге не керек?",o:L([{v:"балалар неврологының қабылдауы",t:"Балалар неврологы",s:"Дәрігердің қабылдауы"},{v:"нейросонография",t:"Нейросонография",s:"Сәбидің басын УДЗ (УЗИ) арқылы тексеру"},{v:"білмеймін, көмектесіңізші",t:"Білмеймін",s:"Клиника көмектеседі"}])},
+ {k:"visit",h:"Бұл клиникада бұрын болдыңыз ба?",o:L([{v:"бірінші рет",t:"Жоқ, бірінші рет"},{v:"қайта қаралу",t:"Иә, қайта қараламыз"}])},
+ {k:"age",h:"Бала неше жаста?",two:1,o:L([{v:"1 айға дейін",t:"1 айға дейін"},{v:"1–6 ай",t:"1–6 ай"},{v:"7–12 ай",t:"7–12 ай"},{v:"1–3 жас",t:"1–3 жас"},{v:"4–6 жас",t:"4–6 жас"},{v:"7–10 жас",t:"7–10 жас"},{v:"11–14 жас",t:"11–14 жас"},{v:"15–17 жас",t:"15–17 жас"}])},
+ {k:"day",h:"Қай күн ыңғайлы?",two:1,o:L([{v:ANY,t:"Бәрібір",s:"Кез келген күн",wide:1},{v:"дүйсенбі",t:"Дүйсенбі"},{v:"сейсенбі",t:"Сейсенбі"},{v:"сәрсенбі",t:"Сәрсенбі"},{v:"бейсенбі",t:"Бейсенбі"},{v:"жұма",t:"Жұма",wide:1}])},
+ {k:"part",h:"Қай уақыт ыңғайлы?",o:L([{v:"түске дейін",t:"Түске дейін",s:"09:00–13:00"},{v:"түстен кейін",t:"Түстен кейін",s:"14:00–17:00"},{v:"кез келген уақыт",t:"Бәрібір",s:"Кез келген уақыт"}])},
+ {k:"fast",h:"Кенет орын босаса, келе аласыз ба?",o:L([{v:"иә, сол күні де келе аламын",t:"Иә, сол күні де"},{v:"иә, бір күн бұрын айтсаңыз",t:"Иә, бір күн бұрын айтса"},{v:"жоқ, алдын ала жазылғым келеді",t:"Жоқ",s:"Алдын ала жазылғым келеді"}])},
+ {k:"end",h:"Соңғы қадам: баланың атын жазыңыз"}];
+function text(){var n=$("name").value.trim(),q=$("ask").value.trim(),o=["Сәлеметсіз бе! Баламды қаратқым келеді.","","Не керек: "+a.what,"Қаралуы: "+a.visit,"Баланың жасы: "+a.age,"Ыңғайлы күн: "+a.day,"Уақыты: "+a.part,"Орын босаса: "+a.fast,"Баланың аты-жөні: "+(n||"…")];
+  if(q)o.push("Сұрағым: "+q);o.push("","Қай күнге жаза аласыз?");return o.join("\n")}
+function refresh(){$("sum").textContent=text();$("go").href="https://wa.me/"+PHONE+"?text="+encodeURIComponent(text());$("go").target="_blank";$("go").rel="noopener"}
+function draw(focus){var q=Q[step],end=q.k==="end",box=$("opts");
+  $("bar").style.width=(step+1)/Q.length*100+"%";$("count").textContent=(step+1)+" / "+Q.length;$("back").style.visibility=step?"visible":"hidden";
+  $("h").textContent=q.h;box.innerHTML="";box.className="opts"+(q.two?" two":"");box.hidden=end;$("last").hidden=!end;
+  if(end){refresh()}else q.o().forEach(function(x){var b=document.createElement("button");b.type="button";b.className="o"+(x.wide?" wide":"")+(x.v&&a[q.k]===x.v?" on":"");b.textContent=x.t;
+    if(x.s){var m=document.createElement("small");m.textContent=x.s;b.appendChild(m)}
+    b.onclick=function(){a[q.k]=x.v;var n=step+1;step=n;try{history.pushState({s:n},"")}catch(e){}draw(true)};box.appendChild(b)});
+  if(focus){window.scrollTo(0,0);$("h").focus({preventScroll:true})}}
+window.addEventListener("popstate",function(e){step=(e.state&&e.state.s)||0;if(step&&!a.what)step=0;draw(true)});
+$("back").onclick=function(){history.back()};
+$("last").addEventListener("input",function(){if($("name").value.trim())$("err").hidden=true;refresh()});
+$("last").addEventListener("submit",function(e){e.preventDefault()});
+$("go").addEventListener("click",function(e){var n=$("name").value.trim();if(!n){e.preventDefault();$("err").hidden=false;$("name").focus();return}save(n);$("saved").hidden=false});
+$("forget").onclick=function(){save("");$("name").value="";$("saved").hidden=true;refresh();$("name").focus()};
+var old=load();if(old){$("name").value=old;$("saved").hidden=false}
+try{history.replaceState({s:0},"")}catch(e){}
+draw(false);
+})();
+</script>
+</body>
+</html>
