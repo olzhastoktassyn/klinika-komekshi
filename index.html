@@ -4,743 +4,150 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive">
-<title>Клиника көмекшісі: Vestri medicus орталығына бапталған демо</title>
+<meta name="theme-color" content="#0f5a63">
+<title>Vestri medicus: дәрігерге жазылу (демо)</title>
 <style>
-  :root {
-    --night: #1c2350;
-    --night-soft: #2b3472;
-    --paper: #fbfaf5;
-    --rule: #c8d2ea;
-    --margin: #e59aa9;
-    --ink: #1b1e3a;
-    --ink-soft: #595e7c;
-    --marker: #ffe27a;
-    --stamp: #b3264a;
-    --chat-bg: #eceef7;
-    --mine: #dfe5ff;
-    --serif: "PT Serif", Georgia, "Times New Roman", serif;
-    --sans: "PT Sans", "Helvetica Neue", Arial, sans-serif;
-  }
-  * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
-  body { margin: 0; font-family: var(--sans); font-size: 16px; line-height: 1.5; color: var(--ink); background: var(--paper); }
-  button, input { font: inherit; color: inherit; }
-  button { cursor: pointer; }
-  :focus-visible { outline: 3px solid #f0a500; outline-offset: 2px; }
-
-  .notice {
-    position: sticky; top: 0; z-index: 5;
-    display: flex; align-items: center; gap: 16px;
-    padding: 10px 24px; background: #fff; border-bottom: 1px solid var(--rule); font-size: 14.5px;
-  }
-  .stamp {
-    flex: none; font-family: var(--serif); font-weight: 700; font-size: 17px; color: var(--stamp);
-    border: 2px solid var(--stamp); border-radius: 4px; padding: 1px 10px; transform: rotate(-4deg);
-  }
-  .notice p { margin: 0; max-width: 100ch; }
-
-  .stage { display: grid; grid-template-columns: minmax(380px, 460px) 1fr; align-items: start; }
-  .night {
-    position: sticky; top: var(--notice-h, 48px);
-    height: calc(100vh - var(--notice-h, 48px)); min-height: 560px;
-    display: flex; flex-direction: column;
-    background: var(--night); color: #fff; padding: 20px 28px 14px;
-  }
-  .morning { padding: 28px 36px 36px; min-width: 0; }
-
-  .night h1 {
-    display: flex; align-items: center; gap: 16px;
-    font-family: var(--serif); font-weight: 700; font-size: 22px; line-height: 1.2; margin: 0 0 12px;
-  }
-  .night h1 .clock { flex: none; font-size: 58px; line-height: 1; letter-spacing: -1px; font-variant-numeric: tabular-nums; }
-  .langs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 14px; font-size: 14.5px; color: #d5d9f5; }
-  .langs span { flex-basis: 100%; }
-  .langs button { border: 1px solid #6f79c4; background: transparent; color: #fff; border-radius: 6px; padding: 4px 12px; }
-  .langs button[aria-pressed="true"] { background: #fff; color: var(--night); border-color: #fff; font-weight: 700; }
-
-  .phone { flex: 1; min-height: 0; width: 100%; max-width: 380px; margin: 0 auto; background: #0d1130; border-radius: 34px; padding: 10px; }
-  .screen { background: var(--chat-bg); color: var(--ink); border-radius: 26px; overflow: hidden; display: flex; flex-direction: column; height: 100%; }
-  .chat-head { display: flex; align-items: center; gap: 10px; padding: 12px 14px; background: #fff; border-bottom: 1px solid #d9dcec; }
-  .avatar { width: 38px; height: 38px; border-radius: 50%; background: var(--night-soft); color: #fff; font-family: var(--serif); font-weight: 700; display: grid; place-items: center; flex: none; }
-  .chat-head strong { display: block; line-height: 1.2; }
-  .chat-head span { font-size: 13px; color: var(--ink-soft); }
-  .log { flex: 1; overflow-y: auto; padding: 14px 12px; display: flex; flex-direction: column; gap: 8px; }
-  .hint { margin: auto; text-align: center; color: var(--ink-soft); font-size: 14.5px; max-width: 26ch; }
-  .msg { max-width: 86%; padding: 8px 11px 5px; border-radius: 14px; border-bottom-left-radius: 4px; background: #fff; white-space: pre-line; font-size: 15px; line-height: 1.4; align-self: flex-start; }
-  .msg.mine { align-self: flex-end; background: var(--mine); border-radius: 14px; border-bottom-right-radius: 4px; }
-  .msg.admin { background: var(--marker); }
-  .msg time { display: block; text-align: right; font-size: 11.5px; color: var(--ink-soft); margin-top: 2px; font-variant-numeric: tabular-nums; }
-  .msg.typing { color: var(--ink-soft); font-style: italic; padding-bottom: 8px; }
-  .chips { flex: none; display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 10px 4px; background: #fff; border-top: 1px solid #d9dcec; max-height: 136px; overflow-y: auto; }
-  .chips button { border: 1px solid var(--night-soft); background: #fff; color: var(--night); border-radius: 16px; padding: 4px 10px; font-size: 13.5px; text-align: left; }
-  .chips button:hover { background: var(--mine); }
-  .send { display: flex; gap: 6px; padding: 8px 10px 10px; background: #fff; }
-  .send input { flex: 1; min-width: 0; border: 1px solid #c3c8de; border-radius: 18px; padding: 8px 13px; background: #fff; }
-  .send button { border: 0; border-radius: 18px; padding: 8px 14px; background: var(--night); color: #fff; font-weight: 700; }
-  .reset { flex: none; display: block; margin: 10px auto 0; background: none; border: 0; color: #d5d9f5; text-decoration: underline; font-size: 14.5px; }
-
-  .morning h2 { font-family: var(--serif); font-size: 26px; line-height: 1.25; margin: 0 0 6px; }
-  .morning h3 { font-family: var(--serif); font-size: 19px; margin: 30px 0 8px; }
-  .morning p { margin: 0 0 10px; max-width: 72ch; }
-  .muted { color: var(--ink-soft); font-size: 14.5px; }
-
-  .counts { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 16px 0 14px; padding: 0; list-style: none; }
-  .counts li { display: flex; align-items: baseline; gap: 8px; }
-  .counts b { font-family: var(--serif); font-size: 30px; line-height: 1; font-variant-numeric: tabular-nums; }
-
-  .journal-wrap, .clinic-wrap { overflow-x: auto; background: #fff; }
-  .journal-wrap { border-left: 3px solid var(--margin); }
-  table.journal, table.clinic { width: 100%; border-collapse: collapse; }
-  table.journal { min-width: 620px; }
-  .journal th, .journal td, .clinic th, .clinic td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--rule); vertical-align: top; }
-  .journal thead th, .clinic thead th { font-weight: 700; font-size: 14.5px; color: var(--ink-soft); border-bottom: 2px solid var(--rule); }
-  .journal td:first-child { font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .journal tr.sample td { color: var(--ink-soft); }
-  .journal tr.done td { background: var(--marker); }
-  .journal tr.wait td:nth-child(3) { color: var(--stamp); font-weight: 700; }
-  .journal tr.fresh td { animation: land 1.2s ease-out; }
-  .journal tr.done.fresh td { animation: none; }
-  @keyframes land { from { background: #eef1ff; } to { background: transparent; } }
-  .act { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-  .act input { border: 1px solid #c3c8de; border-radius: 6px; padding: 4px 8px; background: #fff; }
-  .act input[type="text"] { width: 170px; }
-  .act button, .plain-btn { border: 1px solid var(--night); background: var(--night); color: #fff; border-radius: 6px; padding: 4px 12px; font-weight: 700; }
-  .plain-btn { background: #fff; color: var(--night); font-weight: 400; }
-
-  table.clinic { min-width: 640px; }
-  .clinic tbody th { font-weight: 700; white-space: nowrap; }
-  .clinic input[type="text"] { width: 100%; min-width: 150px; border: 1px solid #c3c8de; border-radius: 6px; padding: 4px 8px; background: #fff; }
-  .clinic input.price { width: 96px; min-width: 0; text-align: right; font-variant-numeric: tabular-nums; }
-  .days { display: flex; flex-wrap: wrap; gap: 4px 10px; }
-  .days label { display: inline-flex; align-items: center; gap: 4px; font-size: 14.5px; white-space: nowrap; }
-
-  .facts { margin: 0 0 10px; padding: 0; list-style: none; max-width: 76ch; }
-  .facts li { padding: 6px 0; border-bottom: 1px solid var(--rule); }
-  .closing ul { margin: 0; padding-left: 20px; max-width: 72ch; }
-  .closing li { margin-bottom: 6px; }
-
-  @media (max-width: 900px) {
-    .stage { grid-template-columns: minmax(0, 1fr); }
-    .notice { position: static; padding: 10px 16px; align-items: flex-start; }
-    .night { position: static; height: auto; min-height: 0; min-width: 0; padding: 20px 16px 22px; }
-    .night h1 { font-size: 20px; gap: 12px; }
-    .night h1 .clock { font-size: 48px; }
-    .phone { flex: none; height: 580px; }
-    .morning { padding: 24px 16px 32px; }
-  }
-  @media (prefers-reduced-motion: reduce) { .journal tr.fresh td { animation: none; } }
+:root{--deep:#0f5a63;--deep2:#0a434a;--soft:#e3f1f1;--bg:#f4f9f9;--line:#b9d3d5;--ink:#12292d;--mute:#4b6468;--wa:#0b7a43;--err:#b3261e}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.45 "Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+.demo{background:#fff3cd;color:#4d3b00;font-size:14px;text-align:center;padding:7px 16px}
+header{background:var(--deep);color:#fff;padding:22px 16px 26px}
+.in{max-width:1008px;margin:0 auto}
+.name{font-size:20px;font-weight:700}
+.sub{font-size:15px;color:#d3e8ea}
+h1{font-size:clamp(27px,5vw,38px);line-height:1.15;margin:18px 0 8px;text-wrap:balance}
+header p{margin:0;max-width:44ch}
+main{max-width:1040px;margin:0 auto;padding:22px 16px 40px;display:grid;gap:28px}
+@media(min-width:900px){main{grid-template-columns:minmax(0,1fr) 370px;align-items:start}.out{position:sticky;top:20px}}
+fieldset{border:0;margin:0 0 34px;padding:0;min-width:0;scroll-margin-top:14px}
+legend{padding:0;margin-bottom:12px;font-size:22px;font-weight:700;display:flex;gap:11px;align-items:center;line-height:1.25}
+.num{flex:none;width:34px;height:34px;border-radius:50%;background:var(--soft);color:var(--deep);display:grid;place-items:center;font-size:18px}
+.ok .num{background:var(--deep);color:#fff}
+.opts{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.opts.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.opts label{position:relative;display:block;cursor:pointer}
+.opts input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.opts span{display:flex;flex-direction:column;justify-content:center;min-height:66px;height:100%;padding:10px 13px;background:#fff;border:2px solid var(--line);border-radius:12px;font-weight:600;line-height:1.25;overflow-wrap:anywhere}
+.opts small{font-weight:400;font-size:15px;color:var(--mute);margin-top:2px}
+.opts input:checked+span{background:var(--deep);border-color:var(--deep);color:#fff}
+.opts input:checked+span small{color:#d9ecee}
+.opts input:focus-visible+span,a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #f0a500;outline-offset:2px}
+.opts input:disabled+span{background:#edf1f1;color:#6d7f82;border-color:#dbe4e4}
+.wide{grid-column:1/-1}
+.more{margin-top:10px;width:100%;min-height:50px;background:none;border:0;color:var(--deep);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer}
+.txt{display:block;margin-top:14px;font-weight:600}
+.txt input,.txt textarea{display:block;width:100%;margin-top:6px;padding:13px;font:inherit;color:inherit;background:#fff;border:2px solid var(--line);border-radius:12px}
+.txt em{font-style:normal;font-weight:400;color:var(--mute);font-size:16px}
+[hidden]{display:none!important}
+.err{color:var(--err);font-weight:600;margin:10px 0 0}
+.out h2{font-size:22px;margin:0 0 10px}
+.paper{background:#dcf3e2;border-radius:14px 14px 4px 14px;padding:14px 16px;white-space:pre-line;font-size:17px;overflow-wrap:anywhere}
+.go{display:flex;align-items:center;justify-content:center;min-height:66px;margin-top:16px;padding:10px 16px;border-radius:14px;background:var(--wa);color:#fff;font-size:20px;font-weight:700;text-align:center;text-decoration:none}
+.go:hover{background:#096237}
+.after{margin:12px 0 0;font-size:16px}
+.tel{margin:14px 0 0;font-size:16px;color:var(--mute)}
+.tel a{color:var(--deep);font-weight:700;white-space:nowrap}
+.sos{margin:18px 0 0;padding:12px 14px;border:2px solid var(--err);border-radius:12px;font-size:16px;background:#fff}
+.sos a{color:var(--err);font-weight:700}
+footer{background:var(--deep2);color:#e4f0f1;padding:22px 16px;font-size:16px}
+footer p{margin:0 0 6px}
+@media(max-width:480px){.opts span{font-size:16px;padding:10px}.opts small{font-size:14px}}
+@media(max-width:345px){.opts span{font-size:15px;padding:8px}}
+@media(max-width:380px){.opts.three{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-
-<div class="notice" role="note">
-  <span class="stamp">Демо</span>
-  <p>«Клиника көмекшісі» қызметінің «Vestri medicus» медициналық орталығына бапталған демосы. Бұл клиниканың ресми парақшасы емес. Дайындаған: Олжас Тоқтасын.</p>
-</div>
-
-<div class="stage">
-
-  <section class="night" aria-labelledby="night-title">
-    <h1 id="night-title"><span class="clock">23:47</span><span>Клиника жабық, ал пациент жазып жатыр.</span></h1>
-
-    <div class="langs" role="group" aria-label="Пациенттің тілі">
-      <span>Пациенттің орнына өзіңіз жазып көріңіз. Ол қай тілде жазса, көмекші сол тілде жауап береді.</span>
-      <button type="button" id="lang-kz" aria-pressed="true">Қазақша</button>
-      <button type="button" id="lang-ru" aria-pressed="false">Орысша</button>
+<div class="demo">Демо нұсқа. Клиниканың ресми парақшасы емес. Дайындаған: Олжас Тоқтасын</div>
+<header><div class="in">
+  <div class="name">Vestri medicus</div><div class="sub">Медициналық орталық, Тараз</div>
+  <h1>Дәрігерге жазылу үшін 4 сұраққа жауап беріңіз</h1>
+  <p>Хабарламаны біз дайындаймыз. Сізге оны WhatsApp-та жіберу ғана қалады.</p>
+</div></header>
+<main>
+<form id="f" autocomplete="off" novalidate>
+  <fieldset id="q1"><legend><span class="num">1</span>Қай дәрігер керек?</legend>
+    <div class="opts" id="specs"></div>
+    <button type="button" class="more" id="more">Басқа дәрігерлерді көрсету</button>
+    <p class="err" hidden>Дәрігерді таңдаңыз. Білмесеңіз, «Білмеймін» дегенді басыңыз.</p></fieldset>
+  <fieldset id="q2"><legend><span class="num">2</span>Кімге қаралғыңыз келеді?</legend>
+    <div class="opts">
+      <label><input type="radio" name="who" value="any"><span>Бәрібір<small>Кез келген бос дәрігер</small></span></label>
+      <label><input type="radio" name="who" value="one"><span>Нақты дәрігерге<small>Атын білемін</small></span></label>
     </div>
-
-    <div class="phone">
-      <div class="screen">
-        <div class="chat-head">
-          <div class="avatar" aria-hidden="true">Vm</div>
-          <div><strong>Vestri medicus</strong><span>көмекші, демо нұсқа</span></div>
-        </div>
-        <div class="log" id="log" aria-live="polite">
-          <p class="hint" id="hint">Төмендегі сұрақтардың бірін басыңыз немесе өз сұрағыңызды жазыңыз.</p>
-        </div>
-        <div class="chips" id="chips"></div>
-        <form class="send" id="form" autocomplete="off">
-          <input id="msg" type="text" aria-label="Хабарлама" placeholder="Сұрағыңызды жазыңыз">
-          <button type="submit">Жіберу</button>
-        </form>
-      </div>
+    <label class="txt" id="docBox" hidden>Дәрігердің аты<input id="doc" maxlength="60"></label>
+    <p class="err" hidden>Біреуін таңдаңыз. Нақты дәрігер болса, атын жазыңыз.</p></fieldset>
+  <fieldset id="q3"><legend><span class="num">3</span>Қашан келе аласыз?</legend>
+    <div class="opts" id="days"></div>
+    <div class="opts three" style="margin-top:18px">
+      <label><input type="radio" name="part" value="түске дейін"><span>Түске дейін</span></label>
+      <label><input type="radio" name="part" value="түстен кейін"><span>Түстен кейін</span></label>
+      <label><input type="radio" name="part" value="кез келген уақыт"><span>Бәрібір</span></label>
     </div>
-    <button type="button" class="reset" id="reset">Чатты басынан бастау</button>
-  </section>
-
-  <section class="morning" aria-labelledby="morning-title">
-    <h2 id="morning-title">Әкімші көретін журнал</h2>
-    <p>Көмекші адрес, дәрігерлер, қабылдау күндері және баға туралы өзі жауап береді. Уақытты ол белгілемейді: өтінішті әкімшіге береді, ал әкімші осы жерден растайды.</p>
-
-    <ul class="counts">
-      <li><b id="c-people">2</b> түнде жазған адам</li>
-      <li><b id="c-bot">1</b> сұраққа көмекші өзі жауап берді</li>
-      <li><b id="c-wait">0</b> әкімшіні күтіп тұр</li>
-      <li><b id="c-done">1</b> өтініш расталды</li>
-    </ul>
-
-    <div class="journal-wrap">
-      <table class="journal">
-        <thead>
-          <tr><th scope="col">Уақыты</th><th scope="col">Пациент не жазды</th><th scope="col">Күйі</th><th scope="col">Әкімшінің әрекеті</th></tr>
-        </thead>
-        <tbody id="rows"></tbody>
-        <tbody>
-          <tr class="sample"><td>23:02</td><td>Өтініш: Кардиолог, сенбі, таңертең (үлгі жол)</td><td>Расталды: 09:30</td><td>Пациентке жіберілді</td></tr>
-          <tr class="sample"><td>22:15</td><td>Сұрады: УДЗ (үлгі жол)</td><td>Көмекші жауап берді</td><td></td></tr>
-        </tbody>
-      </table>
+    <p class="err" hidden>Күнді де, уақытты да таңдаңыз.</p></fieldset>
+  <fieldset id="q4"><legend><span class="num">4</span>Кім қаралады?</legend>
+    <div class="opts">
+      <label><input type="radio" name="age" value="ересек адам"><span>Ересек адам</span></label>
+      <label><input type="radio" name="age" value="бала"><span>Бала</span></label>
     </div>
-
-    <h3>Клиника толтыратын кесте</h3>
-    <p>Көмекші тек осы кесте бойынша жауап береді. Дәрігердің атын, күндерін немесе бағасын өзгертіп, чатта қайта сұрап көріңіз.</p>
-    <div class="clinic-wrap">
-      <table class="clinic">
-        <thead>
-          <tr><th scope="col">Бағыт</th><th scope="col">Дәрігер</th><th scope="col">Қабылдау күндері</th><th scope="col">Бағасы, ₸</th></tr>
-        </thead>
-        <tbody id="clinic"></tbody>
-      </table>
-    </div>
-    <p class="muted">Мұндағы күндер мен бағалар үлгі ретінде қойылған, дәрігерлердің аты бос. Өзгерістер тек осы браузерде сақталады.</p>
-    <button type="button" class="plain-btn" id="clinic-reset">Кестені бастапқы қалпына келтіру</button>
-
-    <h3>2GIS карточкасынан алынған мәлімет</h3>
-    <ul class="facts">
-      <li><b>Жұмыс уақыты:</b> дүйсенбі–жұма 08:30–17:30, сенбі 09:00–13:00, жексенбі демалыс.</li>
-      <li><b>Мекенжай:</b> Тараз қаласы, Ықылас Дүкенұлы көшесі, 46.</li>
-      <li><b>Кестеге кірмеген бағыттар:</b> эндокринолог, хирург, гастроэнтеролог, травматолог-ортопед, аллерголог-иммунолог, маммолог, онколог, проктолог, флеболог, гепатолог; рентген, ЭКГ, ФГДС. Олар туралы сұрақты көмекші әкімшіге береді.</li>
-    </ul>
-    <p class="muted">2GIS карточкасы бойынша, 26.12.2026.</p>
-
-    <h3>Көмекші жауап бермейтін сұрақтар</h3>
-    <p>Диагноз, дәрі және ем туралы сұраққа көмекші жауап бермейді: дәрігерге өтініш қалдыруды ұсынады, шұғыл жағдайда 103 нөмірін айтады. Түсінбеген сұрағына жауапты ойдан шығармайды, әкімшіге береді.</p>
-
-    <div class="closing">
-      <h3>Шын нұсқада</h3>
-      <ul>
-        <li>Көмекші клиниканың өз WhatsApp нөмірінде жұмыс істейді, әкімші бұрынғыдай телефоннан жаза береді.</li>
-        <li>Кестені клиника өзі толтырады және кез келген уақытта өзгерте алады.</li>
-        <li>Өтініштер мен жауапсыз қалған сұрақтар әкімшіге бірден жетеді, уақытты тек әкімші растайды.</li>
-        <li>Бұл демода ешқандай дерек жіберілмейді: жазғаныңыз тек осы браузерде қалады.</li>
-      </ul>
-    </div>
-  </section>
-</div>
-
+    <label class="txt" id="kidBox" hidden>Бала неше жаста? <input id="kid" maxlength="20"></label>
+    <label class="txt">Қаралатын адамның аты-жөні<input id="name" maxlength="70"></label>
+    <label class="txt">Сұрағыңыз <em>(міндетті емес)</em><textarea id="ask" rows="2" maxlength="300" placeholder="Мысалы: қабылдау қанша тұрады?"></textarea></label>
+    <p class="err" hidden>Кім қаралатынын таңдап, аты-жөнін жазыңыз.</p></fieldset>
+</form>
+<section class="out" aria-labelledby="oh">
+  <h2 id="oh">Хабарламаңыз дайын болады</h2>
+  <div class="paper" id="paper"></div>
+  <a class="go" id="go" href="#q1">WhatsApp-та ашу</a>
+  <p class="after">WhatsApp ашылғанда мәтін дайын тұрады. <b>Жіберу</b> батырмасын басыңыз. Бос уақытты клиника жауап хатында растайды.</p>
+  <p class="tel">Клиниканың WhatsApp нөмірі: <a href="https://wa.me/77760221664" target="_blank" rel="noopener">+7 776 022 16 64</a></p>
+  <p class="sos">Жағдай шұғыл болса, хабарлама жазбаңыз. Бірден <a href="tel:103">103</a> нөміріне қоңырау шалыңыз.</p>
+</section>
+</main>
+<footer><div class="in">
+  <p><b>Мекенжай:</b> Тараз қаласы, Ықылас Дүкенұлы көшесі, 46</p>
+  <p><b>Жұмыс уақыты:</b> дүйсенбі–жұма 08:30–17:30, сенбі 09:00–13:00, жексенбі демалыс</p>
+  <p>Бұл парақша жазғаныңызды сақтамайды.</p>
+</div></footer>
 <script>
-(function () {
-  "use strict";
-
-  // ---------- Clinic table: the only thing the assistant answers from ----------
-  var DEFAULTS = [
-    { id: "ter", stem: /терапевт/i,                        kz: "Терапевт",  ru: "Терапевт",  doctor: "", days: [1, 2, 3, 4, 5],    price: 8000 },
-    { id: "nev", stem: /невролог|невропатолог/i,           kz: "Невролог",  ru: "Невролог",  doctor: "", days: [1, 3, 5],          price: 10000 },
-    { id: "lor", stem: /лор|отоларинголог/i,               kz: "ЛОР",       ru: "ЛОР",       doctor: "", days: [2, 4],             price: 10000 },
-    { id: "gin", stem: /гинеколог/i,                       kz: "Гинеколог", ru: "Гинеколог", doctor: "", days: [1, 2, 3, 4, 5],    price: 10000 },
-    { id: "kar", stem: /кардиолог/i,                       kz: "Кардиолог", ru: "Кардиолог", doctor: "", days: [2, 4, 6],          price: 10000 },
-    { id: "ped", stem: /педиатр|балалар дәрігер|детск/i,   kz: "Педиатр",   ru: "Педиатр",   doctor: "", days: [1, 2, 3, 4, 5, 6], price: 8000 },
-    { id: "uzi", stem: /узи|удз/i,                         kz: "УДЗ (УЗИ)", ru: "УЗИ",       doctor: "", days: [1, 2, 3, 4, 5, 6], price: 9000 },
-    { id: "uro", stem: /уролог/i,                          kz: "Уролог",    ru: "Уролог",    doctor: "", days: [3, 6],             price: 10000 }
-  ];
-  var OTHERS = [
-    { stem: /эндокринолог/i, kz: "Эндокринолог", ru: "Эндокринолог" },
-    { stem: /хирург/i, kz: "Хирург", ru: "Хирург" },
-    { stem: /гастро/i, kz: "Гастроэнтеролог", ru: "Гастроэнтеролог" },
-    { stem: /травматолог|ортопед/i, kz: "Травматолог-ортопед", ru: "Травматолог-ортопед" },
-    { stem: /аллерголог/i, kz: "Аллерголог-иммунолог", ru: "Аллерголог-иммунолог" },
-    { stem: /маммолог/i, kz: "Маммолог", ru: "Маммолог" },
-    { stem: /онколог/i, kz: "Онколог", ru: "Онколог" },
-    { stem: /проктолог/i, kz: "Проктолог", ru: "Проктолог" },
-    { stem: /флеболог/i, kz: "Флеболог", ru: "Флеболог" },
-    { stem: /гепатолог/i, kz: "Гепатолог", ru: "Гепатолог" },
-    { stem: /рентген/i, kz: "Рентген", ru: "Рентген" },
-    { stem: /экг/i, kz: "ЭКГ", ru: "ЭКГ" },
-    { stem: /фгдс|гастроскоп/i, kz: "ФГДС", ru: "ФГДС" }
-  ];
-  var STORE = "clinic-helper-demo-v2";
-  var SHORT = { 1: "Дс", 2: "Сс", 3: "Ср", 4: "Бс", 5: "Жм", 6: "Сн" };
-  var DAYS = {
-    kz: ["жексенбі", "дүйсенбі", "сейсенбі", "сәрсенбі", "бейсенбі", "жұма", "сенбі"],
-    ru: ["воскресенье", "понедельник", "вторник", "среда", "четверг", "пятница", "суббота"]
-  };
-  var MONTHS = {
-    kz: ["қаңтар", "ақпан", "наурыз", "сәуір", "мамыр", "маусым", "шілде", "тамыз", "қыркүйек", "қазан", "қараша", "желтоқсан"],
-    ru: ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"]
-  };
-  var PARTS = { kz: ["таңертең", "түстен кейін", "кез келген уақытта"], ru: ["утром", "после обеда", "в любое время"] };
-
-  function freshClinic() {
-    return DEFAULTS.map(function (d) {
-      return { id: d.id, stem: d.stem, kz: d.kz, ru: d.ru, doctor: d.doctor, days: d.days.slice(), price: d.price };
-    });
-  }
-  var CLINIC = freshClinic();
-  try {
-    var saved = JSON.parse(window.localStorage.getItem(STORE) || "null");
-    if (saved && saved.length) {
-      CLINIC.forEach(function (row) {
-        var s = saved.filter(function (x) { return x.id === row.id; })[0];
-        if (!s) return;
-        row.doctor = String(s.doctor || "").slice(0, 80);
-        row.days = (s.days || []).filter(function (n) { return n >= 1 && n <= 6; });
-        row.price = Math.max(0, parseInt(s.price, 10) || 0);
-      });
-    }
-  } catch (e) { /* storage is optional */ }
-  function saveClinic() {
-    try {
-      window.localStorage.setItem(STORE, JSON.stringify(CLINIC.map(function (r) {
-        return { id: r.id, doctor: r.doctor, days: r.days, price: r.price };
-      })));
-    } catch (e) { /* storage is optional */ }
-  }
-
-  // ---------- Texts in the patient's language ----------
-  var T = {
-    kz: {
-      starters: ["Невролог бағасы?", "Невролог қай күні?", "Жұмыс уақыты?", "Мекенжай қайда?", "Өтініш қалдыру", "Басым ауырады"],
-      request: "Өтініш қалдыру",
-      yes: "Иә, өтініш қалдырамын",
-      toAdmin: "Әкімшіге жіберу",
-      otherSpec: "Басқа бағыт",
-      otherDay: "Басқа күн",
-      parts: ["Таңертең", "Түстен кейін", "Кез келген уақытта"],
-      sampleName: "Әсел Нұрланқызы",
-      info: function (r) {
-        var out = r.kz + (r.price ? ": қабылдау бағасы " + money(r.price) + " ₸." : ". Бағасын әкімші нақтылайды.");
-        if (r.doctor) out += "\nДәрігер: " + r.doctor + ".";
-        out += r.days.length ? "\nҚабылдау күндері: " + dayList(r, "kz") + "." : "\nҚабылдау күндерін әкімші нақтылайды.";
-        return out + "\nНақты сағатты әкімші растайды. Өтініш қалдырасыз ба?";
-      },
-      priceList: function (lines) { return "Қабылдау бағалары:\n" + lines + "\nБасқа бағыт керек болса, атауын жазыңыз."; },
-      specList: function (names) { return "Бізде қабылдайтын бағыттар: " + names + ".\nҚайсысы керек?"; },
-      noInfo: function (n) { return n + " бізде бар. Кестесі мен бағасын әкімші осы чатта жазады."; },
-      hours: "Клиниканың жұмыс уақыты:\nдүйсенбі–жұма 08:30–17:30,\nсенбі 09:00–13:00,\nжексенбі демалыс.\nӘр дәрігердің өз қабылдау күндері бар, бағытын жазсаңыз айтамын.",
-      address: "Мекенжайымыз: Тараз қаласы, Ықылас Дүкенұлы көшесі, 46.\n2GIS-те «Vestri medicus» деп іздесеңіз, жол көрсетеді.",
-      askSpec: "Қай бағыт бойынша өтініш қалдырасыз?",
-      askSpecFree: "Бағыттың атауын жазыңыз.",
-      askDay: function (s) { return s + ". Қай күн ыңғайлы?"; },
-      askDayFree: "Ыңғайлы күнді жазыңыз.",
-      askPart: "Күннің қай мезгілі ыңғайлы?",
-      askName: "Аты-жөніңізді жазыңыз. Телефон нөміріңіз WhatsApp-тан белгілі.",
-      sent: function (name, s, d, p) { return "Рақмет, " + name + ". Өтінішіңізді әкімшіге жібердім: " + s + ", " + d + ", " + p + ".\nӘкімші дәрігердің бос уақытын тексеріп, осы чатта растайды."; },
-      confirmed: function (s, d, t) { return "Әкімші растады: " + s + ", " + d + ", сағат " + t + ".\nМекенжай: Ықылас Дүкенұлы көшесі, 46.\nҚабылдаудан бір күн бұрын еске саламын."; },
-      adminSays: "Әкімші: ",
-      medical: "Денсаулыққа қатысты сұраққа дәрігер жауап беруі керек. Мен диагноз қоймаймын және дәрі ұсынбаймын.\nЖағдайыңыз шұғыл болса, 103 нөміріне қоңырау шалыңыз.\nДәрігерге өтініш қалдырасыз ба?",
-      human: "Сұрағыңызды әкімшіге жібердім. Ол осы чатта жауап береді.",
-      fallback: "Бұл сұраққа әкімші жауап береді, оған жібердім.\nӨзім мекенжай, дәрігерлер, қабылдау күндері және баға туралы айта аламын."
-    },
-    ru: {
-      starters: ["Цена невролога?", "Когда невролог?", "График работы?", "Какой адрес?", "Оставить заявку", "Болит голова"],
-      request: "Оставить заявку",
-      yes: "Да, оставлю заявку",
-      toAdmin: "Передать администратору",
-      otherSpec: "Другой специалист",
-      otherDay: "Другой день",
-      parts: ["Утром", "После обеда", "В любое время"],
-      sampleName: "Асель Нурлановна",
-      info: function (r) {
-        var out = r.ru + (r.price ? ": приём стоит " + money(r.price) + " ₸." : ". Цену уточнит администратор.");
-        if (r.doctor) out += "\nВрач: " + r.doctor + ".";
-        out += r.days.length ? "\nДни приёма: " + dayList(r, "ru") + "." : "\nДни приёма уточнит администратор.";
-        return out + "\nТочное время подтвердит администратор. Оставить заявку?";
-      },
-      priceList: function (lines) { return "Цены на приём:\n" + lines + "\nЕсли нужен другой специалист, напишите его название."; },
-      specList: function (names) { return "У нас принимают: " + names + ".\nКто вам нужен?"; },
-      noInfo: function (n) { return n + " у нас есть. График и цену администратор напишет в этот чат."; },
-      hours: "Клиника работает:\nпонедельник–пятница 08:30–17:30,\nсуббота 09:00–13:00,\nвоскресенье выходной.\nУ каждого врача свои дни приёма. Напишите специалиста, и я подскажу.",
-      address: "Наш адрес: Тараз, улица Ыкылас Дукенулы, 46.\nВ 2GIS найдите «Vestri medicus», он построит маршрут.",
-      askSpec: "К какому специалисту оставить заявку?",
-      askSpecFree: "Напишите название специалиста.",
-      askDay: function (s) { return s + ". Какой день вам удобен?"; },
-      askDayFree: "Напишите удобный день.",
-      askPart: "Какое время дня удобно?",
-      askName: "Напишите имя и фамилию. Номер телефона уже виден из WhatsApp.",
-      sent: function (name, s, d, p) { return "Спасибо, " + name + ". Передал заявку администратору: " + s + ", " + d + ", " + p + ".\nАдминистратор проверит свободное время врача и подтвердит в этом чате."; },
-      confirmed: function (s, d, t) { return "Администратор подтвердил: " + s + ", " + d + ", " + t + ".\nАдрес: улица Ыкылас Дукенулы, 46.\nЗа день до приёма напомню."; },
-      adminSays: "Администратор: ",
-      medical: "На вопрос о здоровье должен ответить врач. Я не ставлю диагнозы и не советую лекарства.\nЕсли состояние срочное, звоните 103.\nОставить заявку к врачу?",
-      human: "Передал ваш вопрос администратору. Он ответит в этом чате.",
-      fallback: "На этот вопрос ответит администратор, я ему передал.\nСам могу подсказать адрес, врачей, дни приёма и цены."
-    }
-  };
-
-  // ---------- Elements and state ----------
-  var log = document.getElementById("log");
-  var chipsEl = document.getElementById("chips");
-  var form = document.getElementById("form");
-  var input = document.getElementById("msg");
-  var rows = document.getElementById("rows");
-  var clinicEl = document.getElementById("clinic");
-  var noMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  var lang = "kz", step = "idle", draft = {}, minute = 47, sent = 0, pending = null, counted = false;
-  var counts = { people: 2, bot: 1, wait: 0, done: 1 };
-
-  function stamp() { return "23:" + (minute < 10 ? "0" : "") + minute; }
-  function money(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " "); }
-  function dayList(r, l) { return r.days.slice().sort().map(function (n) { return DAYS[l][n]; }).join(", "); }
-  function showCounts() {
-    ["people", "bot", "wait", "done"].forEach(function (k) { document.getElementById("c-" + k).textContent = counts[k]; });
-  }
-
-  // ---------- Editable clinic table ----------
-  function drawClinic() {
-    clinicEl.innerHTML = "";
-    CLINIC.forEach(function (r) {
-      var tr = document.createElement("tr");
-      var th = document.createElement("th");
-      th.scope = "row";
-      th.textContent = r.kz;
-      tr.appendChild(th);
-
-      var tdDoc = document.createElement("td");
-      var doc = document.createElement("input");
-      doc.type = "text";
-      doc.value = r.doctor;
-      doc.placeholder = "Аты-жөні";
-      doc.setAttribute("aria-label", r.kz + ": дәрігердің аты-жөні");
-      doc.addEventListener("input", function () { r.doctor = doc.value.trim().slice(0, 80); saveClinic(); });
-      tdDoc.appendChild(doc);
-      tr.appendChild(tdDoc);
-
-      var tdDays = document.createElement("td");
-      var box = document.createElement("div");
-      box.className = "days";
-      [1, 2, 3, 4, 5, 6].forEach(function (n) {
-        var label = document.createElement("label");
-        var cb = document.createElement("input");
-        cb.type = "checkbox";
-        cb.checked = r.days.indexOf(n) >= 0;
-        cb.setAttribute("aria-label", r.kz + ": " + DAYS.kz[n]);
-        cb.addEventListener("change", function () {
-          r.days = r.days.filter(function (x) { return x !== n; });
-          if (cb.checked) r.days.push(n);
-          saveClinic();
-        });
-        label.appendChild(cb);
-        label.appendChild(document.createTextNode(SHORT[n]));
-        box.appendChild(label);
-      });
-      tdDays.appendChild(box);
-      tr.appendChild(tdDays);
-
-      var tdPrice = document.createElement("td");
-      var price = document.createElement("input");
-      price.type = "text";
-      price.className = "price";
-      price.inputMode = "numeric";
-      price.value = money(r.price);
-      price.setAttribute("aria-label", r.kz + ": бағасы");
-      price.addEventListener("input", function () {
-        var n = parseInt(price.value.replace(/\D/g, ""), 10);
-        r.price = isNaN(n) ? 0 : n;
-        saveClinic();
-      });
-      tdPrice.appendChild(price);
-      tr.appendChild(tdPrice);
-      clinicEl.appendChild(tr);
-    });
-  }
-  document.getElementById("clinic-reset").addEventListener("click", function () {
-    CLINIC = freshClinic();
-    saveClinic();
-    drawClinic();
-  });
-
-  // ---------- Chat rendering ----------
-  function bubble(text, kind) {
-    var hint = document.getElementById("hint");
-    if (hint) hint.remove();
-    var el = document.createElement("div");
-    el.className = "msg" + (kind ? " " + kind : "");
-    el.appendChild(document.createTextNode(text));
-    var t = document.createElement("time");
-    t.textContent = stamp();
-    el.appendChild(t);
-    log.appendChild(el);
-    log.scrollTop = log.scrollHeight;
-  }
-  function setChips(list) {
-    chipsEl.innerHTML = "";
-    (list || []).forEach(function (c) {
-      var b = document.createElement("button");
-      b.type = "button";
-      b.textContent = c.label;
-      b.addEventListener("click", function () { patientSays(c.label, c.run); });
-      chipsEl.appendChild(b);
-    });
-    log.scrollTop = log.scrollHeight;
-  }
-  function botSays(text, chips) {
-    setChips([]);
-    var typing = document.createElement("div");
-    typing.className = "msg typing";
-    typing.textContent = "…";
-    log.appendChild(typing);
-    log.scrollTop = log.scrollHeight;
-    pending = setTimeout(function () {
-      pending = null;
-      typing.remove();
-      bubble(text, "");
-      setChips(chips);
-    }, noMotion ? 0 : 650);
-  }
-
-  // ---------- Journal ----------
-  function journal(what, status, kind, action) {
-    var tr = document.createElement("tr");
-    tr.className = "fresh" + (kind ? " " + kind : "");
-    [stamp(), what, status].forEach(function (v) {
-      var td = document.createElement("td");
-      td.textContent = v;
-      tr.appendChild(td);
-    });
-    var act = document.createElement("td");
-    if (action) act.appendChild(action(tr));
-    tr.appendChild(act);
-    rows.insertBefore(tr, rows.firstChild);
-    if (!counted) { counted = true; counts.people += 1; }
-    if (kind === "wait") counts.wait += 1; else counts.bot += 1;
-    showCounts();
-  }
-  function settle(tr, status, note, done) {
-    tr.className = done ? "done" : "";
-    tr.children[2].textContent = status;
-    tr.children[3].textContent = note;
-    counts.wait = Math.max(0, counts.wait - 1);
-    if (done) counts.done += 1;
-    showCounts();
-  }
-  // Admin types an answer to a question the assistant passed on
-  function replyBox(l) {
-    return function (tr) {
-      var wrap = document.createElement("form");
-      wrap.className = "act";
-      var field = document.createElement("input");
-      field.type = "text";
-      field.placeholder = "Жауабыңыз";
-      field.setAttribute("aria-label", "Әкімшінің жауабы");
-      var btn = document.createElement("button");
-      btn.type = "submit";
-      btn.textContent = "Жауап беру";
-      wrap.appendChild(field); wrap.appendChild(btn);
-      wrap.addEventListener("submit", function (e) {
-        e.preventDefault();
-        var v = field.value.trim();
-        if (!v) { field.focus(); return; }
-        bubble(T[l].adminSays + v, "admin");
-        settle(tr, "Әкімші жауап берді", "Пациентке жіберілді", false);
-      });
-      return wrap;
-    };
-  }
-  // Admin confirms a request with a real time
-  function confirmBox(req) {
-    return function (tr) {
-      var wrap = document.createElement("form");
-      wrap.className = "act";
-      var field = document.createElement("input");
-      field.type = "time";
-      field.value = "10:30";
-      field.setAttribute("aria-label", "Расталатын уақыт");
-      var btn = document.createElement("button");
-      btn.type = "submit";
-      btn.textContent = "Растау";
-      wrap.appendChild(field); wrap.appendChild(btn);
-      wrap.addEventListener("submit", function (e) {
-        e.preventDefault();
-        var t = field.value || "10:30";
-        bubble(T[req.lang].confirmed(req.spec[req.lang], req.dayText[req.lang], t), "admin");
-        settle(tr, "Расталды: " + t, "Пациентке жіберілді", true);
-      });
-      return wrap;
-    };
-  }
-
-  // ---------- Helpers ----------
-  function detectLang(s) {
-    if (/[әғқңөұүһі]/i.test(s)) return "kz";
-    if (/(сколько|где |как |хочу|можно|запис|заявк|здравств|добрый|цена|работаете|болит|адрес|врач|при[её]м|стоит|что |есть|нужн|мне |у вас|пожалуйста|спасибо|когда|как(ой|ая|ие)|можете|позв|админ|график|работ|нужен)/i.test(s)) return "ru";
-    return lang;
-  }
-  function findIn(list, s) {
-    for (var i = 0; i < list.length; i++) if (list[i].stem.test(s)) return list[i];
-    return null;
-  }
-  function nextDays(allowed) {
-    var out = [], d = new Date(), guard = 0;
-    var ok = allowed && allowed.length ? allowed : [1, 2, 3, 4, 5, 6];
-    while (out.length < 3 && guard < 30) {
-      guard += 1;
-      d = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1);
-      var holiday = d.getMonth() === 0 && (d.getDate() === 1 || d.getDate() === 2 || d.getDate() === 7);
-      if (!holiday && ok.indexOf(d.getDay()) >= 0) out.push(new Date(d));
-    }
-    return out;
-  }
-  function dayLabel(d, l) { return d.getDate() + " " + MONTHS[l][d.getMonth()] + ", " + DAYS[l][d.getDay()]; }
-  function short(s) { return s.length > 70 ? s.slice(0, 67) + "…" : s; }
-  function starters() { return T[lang].starters.map(function (q) { return { label: q }; }); }
-
-  // ---------- Request flow: the assistant collects, the admin confirms ----------
-  function specChips() {
-    var list = CLINIC.map(function (r) { return { label: r[lang], run: function () { chooseSpec(r); } }; });
-    list.push({ label: T[lang].otherSpec, run: function () { step = "specfree"; botSays(T[lang].askSpecFree, []); } });
-    return list;
-  }
-  function startRequest(spec) {
-    if (spec) return chooseSpec(spec);
-    step = "spec";
-    botSays(T[lang].askSpec, specChips());
-  }
-  function chooseSpec(spec) {
-    draft = { spec: spec };
-    step = "day";
-    var chips = nextDays(spec.days).map(function (d) {
-      return { label: dayLabel(d, lang), run: function () { chooseDay({ kz: dayLabel(d, "kz"), ru: dayLabel(d, "ru") }); } };
-    });
-    chips.push({ label: T[lang].otherDay, run: function () { step = "dayfree"; botSays(T[lang].askDayFree, []); } });
-    botSays(T[lang].askDay(spec[lang]), chips);
-  }
-  function chooseDay(dayText) {
-    draft.dayText = dayText;
-    step = "part";
-    botSays(T[lang].askPart, T[lang].parts.map(function (label, i) {
-      return { label: label, run: function () { choosePart({ kz: PARTS.kz[i], ru: PARTS.ru[i] }); } };
-    }));
-  }
-  function choosePart(partText) {
-    draft.partText = partText;
-    step = "name";
-    botSays(T[lang].askName, [{ label: T[lang].sampleName, run: function () { finish(T[lang].sampleName); } }]);
-  }
-  function finish(name) {
-    var req = { spec: draft.spec, dayText: draft.dayText, lang: lang };
-    journal("Өтініш: " + draft.spec.kz + ", " + draft.dayText.kz + ", " + draft.partText.kz + ". " + name,
-            "Растауды күтіп тұр", "wait", confirmBox(req));
-    step = "idle";
-    botSays(T[lang].sent(name, draft.spec[lang], draft.dayText[lang], draft.partText[lang]), starters());
-    draft = {};
-  }
-
-  // ---------- Answers ----------
-  function handoff(text) { journal(short(text), "Әкімші жауап беруі керек", "wait", replyBox(lang)); }
-
-  function answer(text) {
-    var t = T[lang];
-    var clean = text.trim();
-    if (step === "name") return finish(clean);
-    if (step === "specfree") return chooseSpec(findIn(CLINIC, clean) || { kz: clean, ru: clean, days: [] });
-    if (step === "spec") {
-      var picked = findIn(CLINIC, clean) || findIn(OTHERS, clean);
-      return chooseSpec(picked ? (picked.days ? picked : { kz: picked.kz, ru: picked.ru, days: [] }) : { kz: clean, ru: clean, days: [] });
-    }
-    if (step === "day" || step === "dayfree") return chooseDay({ kz: clean, ru: clean });
-    if (step === "part") return choosePart({ kz: clean, ru: clean });
-
-    var row = findIn(CLINIC, text);
-    var other = row ? null : findIn(OTHERS, text);
-    var asksPrice = /баға|қанша|тұрады|сколько|цен[аы]|стоит|стоимость|прайс/i.test(text);
-    var asksDoctor = /қашан|қай күн|күндері|принимает|когда|в какие дни|расписани|дәрігер|врач|доктор|кім қабылдайды|кто принимает/i.test(text);
-    var requestChip = function (spec) { return { label: t.request, run: function () { startRequest(spec); } }; };
-
-    if (/жазыл|запис|өтініш|заявк/i.test(text)) {
-      return startRequest(row || (other ? { kz: other.kz, ru: other.ru, days: [] } : null));
-    }
-    if (row && (asksPrice || asksDoctor)) {
-      journal("Сұрады: " + row.kz, "Көмекші жауап берді");
-      return botSays(t.info(row), [{ label: t.yes, run: function () { startRequest(row); } }].concat(starters().slice(2, 4)));
-    }
-    if (/ауыр|ауру|қызу|температура|дәрі(?!гер)|ішейін|болит|боль(?!ниц|ш)|лекарств|таблет|диагноз|симптом|лечит|лечен|что делать|не істе|выпить/i.test(text)) {
-      journal("Денсаулық туралы сұрақ", "Көмекші жауап бермеді, дәрігерге өтініш ұсынды");
-      return botSays(t.medical, [{ label: t.yes, run: function () { startRequest(null); } }, { label: t.toAdmin, run: function () { handoff(text); botSays(t.human, starters()); } }]);
-    }
-    if (other) {
-      handoff(other.kz + " туралы сұрады, кестеде жоқ");
-      return botSays(t.noInfo(other[lang]), [requestChip({ kz: other.kz, ru: other.ru, days: [] })].concat(starters().slice(2, 4)));
-    }
-    if (asksPrice) {
-      journal("Бағаларды сұрады", "Көмекші жауап берді");
-      var lines = CLINIC.map(function (r) { return "• " + r[lang] + ": " + (r.price ? money(r.price) + " ₸" : "—"); }).join("\n");
-      return botSays(t.priceList(lines), [requestChip(null)]);
-    }
-    if (/жұмыс уақыт|уақытыңыз|кесте|нешеде|қашан аш|ашық|график|работаете|часы работы|во сколько|открыт|режим/i.test(text)) {
-      journal("Жұмыс уақытын сұрады", "Көмекші жауап берді");
-      return botSays(t.hours, [requestChip(null)].concat(starters().slice(0, 2)));
-    }
-    if (/мекенжай|мекен-жай|адрес|қай жерде|қайда|где |находит|орналас/i.test(text)) {
-      journal("Мекенжайды сұрады", "Көмекші жауап берді");
-      return botSays(t.address, [requestChip(null)].concat(starters().slice(0, 2)));
-    }
-    if (/әкімші|админ|оператор|адаммен|человек|менеджер/i.test(text)) {
-      handoff(text);
-      return botSays(t.human, starters());
-    }
-    if (row) {
-      journal("Сұрады: " + row.kz, "Көмекші жауап берді");
-      return botSays(t.info(row), [{ label: t.yes, run: function () { startRequest(row); } }].concat(starters().slice(2, 4)));
-    }
-    if (asksDoctor) {
-      journal("Дәрігерлерді сұрады", "Көмекші жауап берді");
-      return botSays(t.specList(CLINIC.map(function (r) { return r[lang]; }).join(", ")),
-        CLINIC.map(function (r) { return { label: r[lang], run: function () { journal("Сұрады: " + r.kz, "Көмекші жауап берді"); botSays(T[lang].info(r), [{ label: T[lang].yes, run: function () { startRequest(r); } }]); } }; }));
-    }
-    handoff(text);
-    botSays(t.fallback, starters());
-  }
-
-  function patientSays(text, run) {
-    text = String(text || "").trim();
-    if (!text || pending) return;
-    if (!run && step === "idle") setLang(detectLang(text), true);
-    bubble(text, "mine");
-    sent += 1;
-    if (sent % 2 === 0 && minute < 59) minute += 1;
-    if (run) run(); else answer(text);
-  }
-
-  // ---------- Language of the patient ----------
-  function setLang(l, quiet) {
-    lang = l;
-    document.getElementById("lang-kz").setAttribute("aria-pressed", String(l === "kz"));
-    document.getElementById("lang-ru").setAttribute("aria-pressed", String(l === "ru"));
-    if (!quiet && step === "idle" && !pending) setChips(starters());
-  }
-  document.getElementById("lang-kz").addEventListener("click", function () { setLang("kz"); });
-  document.getElementById("lang-ru").addEventListener("click", function () { setLang("ru"); });
-
-  form.addEventListener("submit", function (e) {
-    e.preventDefault();
-    var v = input.value;
-    if (pending) return;
-    input.value = "";
-    patientSays(v);
-  });
-
-  document.getElementById("reset").addEventListener("click", function () {
-    if (pending) { clearTimeout(pending); pending = null; }
-    log.innerHTML = "";
-    var hint = document.createElement("p");
-    hint.className = "hint";
-    hint.id = "hint";
-    hint.textContent = "Төмендегі сұрақтардың бірін басыңыз немесе өз сұрағыңызды жазыңыз.";
-    log.appendChild(hint);
-    rows.innerHTML = "";
-    step = "idle"; draft = {}; minute = 47; sent = 0; counted = false;
-    counts = { people: 2, bot: 1, wait: 0, done: 1 };
-    showCounts();
-    setChips(starters());
-  });
-
-  var notice = document.querySelector(".notice");
-  function measure() { document.documentElement.style.setProperty("--notice-h", notice.offsetHeight + "px"); }
-  measure();
-  window.addEventListener("resize", measure);
-
-  drawClinic();
-  setChips(starters());
+(function(){
+var PHONE="77760221664";
+var S=[["Терапевт","Жалпы дәрігер"],["Педиатр","Балалар дәрігері"],["Невролог","Жүйке жүйесі"],["ЛОР","Құлақ, тамақ, мұрын"],["Гинеколог","Әйелдер дәрігері"],["Кардиолог","Жүрек"],["УДЗ (УЗИ)","Ультрадыбыспен тексеру"],["Уролог","Бүйрек, зәр жолдары"],
+["Эндокринолог","Қалқанша без, гормондар"],["Гастроэнтеролог","Асқазан, ішек"],["Травматолог-ортопед","Сүйек, буын"],["Хирург","Операция, жарақат"],["Аллерголог-иммунолог","Аллергия"],["Маммолог","Сүт безі"],["Проктолог","Тік ішек"],["Флеболог","Көктамыр"],["Гепатолог","Бауыр"],["Онколог","Ісік аурулары"],["Рентген","Түсірілім"],["ЭКГ","Жүректі тексеру"],["ФГДС","Асқазанды тексеру"],["Талдау тапсыру","Қан және басқа талдаулар"]];
+var D=["жексенбі","дүйсенбі","сейсенбі","сәрсенбі","бейсенбі","жұма","сенбі"],M=["қаңтар","ақпан","наурыз","сәуір","мамыр","маусым","шілде","тамыз","қыркүйек","қазан","қараша","желтоқсан"];
+var UNSURE="Білмеймін";
+function $(i){return document.getElementById(i)}
+function val(n){var e=document.querySelector('input[name="'+n+'"]:checked');return e?e.value:""}
+function opt(box,name,value,title,small,cls){var l=document.createElement("label"),i=document.createElement("input"),s=document.createElement("span");i.type="radio";i.name=name;i.value=value;s.textContent=title;if(small){var m=document.createElement("small");m.textContent=small;s.appendChild(m)}l.className=cls||"";l.appendChild(i);l.appendChild(s);box.appendChild(l);return l}
+var extra=[];
+S.forEach(function(x,k){var l=opt($("specs"),"spec",x[0],x[0],x[1]);if(k>7){l.hidden=true;extra.push(l)}});
+opt($("specs"),"spec",UNSURE,UNSURE,"Клиника көмектеседі","wide");
+$("more").onclick=function(){extra.forEach(function(l){l.hidden=false});this.hidden=true;extra[0].firstChild.focus()};
+// Taraz time, whatever the phone is set to
+var now=new Date(Date.now()+5*3600e3),h=now.getUTCHours();
+opt($("days"),"day","мүмкіндігінше тезірек","Мүмкіндігінше тезірек","Ең жақын бос күн","wide");
+for(var k=0,n=0;n<6&&k<20;k++){var d=new Date(now.getTime()+k*864e5),w=d.getUTCDay();if(w===0||(d.getUTCMonth()===0&&[1,2,7].indexOf(d.getUTCDate())>=0)||(k===0&&h>=(w===6?11:16)))continue;
+  var t=d.getUTCDate()+" "+M[d.getUTCMonth()],l=opt($("days"),"day",t+", "+D[w],k===0?"Бүгін":k===1?"Ертең":D[w].charAt(0).toUpperCase()+D[w].slice(1),t);
+  if(w===6)l.firstChild.dataset.sat="1";if(k===0&&h>=12)l.firstChild.dataset.late="1";n++}
+function parts(){var e=document.querySelector('input[name="day"]:checked'),p=document.querySelectorAll('input[name="part"]');
+  p[1].disabled=!!(e&&e.dataset.sat);p[0].disabled=!!(e&&e.dataset.late);p.forEach(function(x){if(x.disabled)x.checked=false})}
+function done(){return{q1:!!val("spec"),q2:val("who")==="any"||(val("who")==="one"&&!!$("doc").value.trim()),q3:!!val("day")&&!!val("part"),q4:!!val("age")&&!!$("name").value.trim()}}
+function text(){var s=val("spec"),g="…",doc=$("doc").value.trim(),kid=$("kid").value.trim(),q=$("ask").value.trim();
+  var o=["Сәлеметсіз бе! Дәрігерге жазылғым келеді.","","Қай дәрігер: "+(s===UNSURE?"білмеймін, көмектесіңізші":s||g),
+  "Кімге: "+(val("who")==="any"?"кез келген бос дәрігер":val("who")==="one"?(doc||g):g),"Күні: "+(val("day")||g),"Уақыты: "+(val("part")||g),
+  "Кім қаралады: "+(val("age")||g)+(val("age")==="бала"&&kid?" ("+kid+(/^\d+$/.test(kid)?" жас":"")+")":""),"Аты-жөні: "+($("name").value.trim()||g)];
+  if(q)o.push("Сұрағым: "+q);o.push("","Бос уақыт бар ма?");return o.join("\n")}
+function draw(){parts();$("docBox").hidden=val("who")!=="one";$("kidBox").hidden=val("age")!=="бала";
+  var c=done(),all=true;for(var q in c){$(q).classList.toggle("ok",c[q]);if(c[q])$(q).querySelector(".err").hidden=true;else all=false}
+  $("paper").textContent=text();$("oh").textContent=all?"Хабарламаңыз дайын":"Хабарламаңыз осылай болады";
+  var a=$("go");if(all){a.href="https://wa.me/"+PHONE+"?text="+encodeURIComponent(text());a.target="_blank";a.rel="noopener"}else{a.href="#q1";a.removeAttribute("target")}}
+$("f").addEventListener("input",draw);
+$("f").addEventListener("change",function(e){if(e.target.value==="one")$("doc").focus()});
+$("f").addEventListener("submit",function(e){e.preventDefault()});
+$("go").addEventListener("click",function(e){var c=done(),first=null;for(var q in c)if(!c[q]){$(q).querySelector(".err").hidden=false;first=first||q}
+  if(first){e.preventDefault();$(first).scrollIntoView();var f=$(first).querySelector("input:not(:disabled)");if(f)f.focus({preventScroll:true})}});
+draw();
 })();
 </script>
 </body>
